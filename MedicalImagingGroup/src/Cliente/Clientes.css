@@ -1,0 +1,322 @@
+/* Reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Layout principal */
+.layout-cliente {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ==== MENU CLIENTES ==== */
+.menu-container-cliente {
+  width: 250px;
+  height: 100vh;
+  background-color: #0e141b;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1500;
+}
+
+
+
+.menu-container-cliente.open {
+  transform: translateX(0);
+}
+
+/* Botón hamburguesa */
+.hamburger-cliente {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  background-color: #ffffff28;
+  color: #000000;
+  z-index: 1100;
+  cursor: pointer;
+  display: none;
+}
+
+/* Panel principal */
+.principal-clientes {
+  margin-left: 250px;
+  padding: 2rem;
+  width: calc(100% - 250px);
+  background-color: #ffffff;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* Ocultar panel cuando el menú está oculto */
+.menu-oculto .principal-clientes {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Elementos del menú */
+.menu-logo img {
+  width: 100%;
+  max-width: 120px;
+  display: block;
+  margin: 20px auto 10px;
+}
+
+.menu-title {
+  font-size: 20px;
+  text-align: center;
+  font-weight: bold;
+  color: #f9fafb;
+  margin-bottom: 15px;
+}
+
+.menu-user-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.menu-avatar {
+  background-color: #374151;
+  color: white;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.menu-username {
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.menu-separator {
+  border: none;
+  border-top: 1px solid #374151;
+  margin: 20px 0;
+}
+
+.menu-links {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-links li {
+  margin-bottom: 15px;
+}
+
+.menu-links a,
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 16px;
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.menu-links a:hover,
+.logout-button:hover {
+  background-color: #374151;
+  border-radius: 5px;
+}
+
+/* ==== MANUALES CLIENTES ==== */
+.manuales-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.titulo-gestion-manuales {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.acciones-manuales {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.buscador-manuales {
+  padding: 10px;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.manuales-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.manual-card {
+  background-color: #dedada;
+  padding: 20px;
+  width: 200px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pdf-icon {
+  font-size: 48px;
+  color: #e74c3c;
+  margin-bottom: 10px;
+}
+
+.manual-card h4 {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.manual-card p {
+  font-size: 0.85rem;
+  color: #555;
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.botones-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.btn-ver-manual,
+.btn-descargar-manual {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.btn-ver-manual {
+  background-color: #3498db;
+}
+
+.btn-ver-manual:hover {
+  background-color: #2980b9;
+}
+
+.btn-descargar-manual {
+  background-color: #2ecc71;
+}
+
+.btn-descargar-manual:hover {
+  background-color: #27ae60;
+}
+
+/* === RESPONSIVO === */
+
+
+@media (max-width: 768px) {
+  .hamburger-cliente {
+    display: block;
+  }
+  .menu-container-cliente {
+    transform: translateX(-100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background-color: #0e141b;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    padding-top: 100px;
+    display: block; /* ← CAMBIO CLAVE */
+  }
+
+  .menu-container-cliente.open {
+    transform: translateX(0);
+  }
+
+  .principal-clientes {
+    margin-left: 0;
+    padding-top: 4rem;
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .manual-card {
+    width: 100%;
+    max-width: 90%;
+  }
+}
+
+/* MODO ESCRITORIO */
+@media (min-width: 769px) {
+  .menu-container-cliente {
+    transform: translateX(0) !important;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 250px;
+    display: block;
+    z-index: 1000;
+  }
+
+  .hamburger-cliente {
+    display: none !important;
+  }
+
+  .principal-clientes {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 2rem;
+  }
+}

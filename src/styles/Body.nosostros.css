@@ -1,0 +1,217 @@
+/* 1. CONTENEDOR PRINCIPAL - Sin cambios */
+.Conteiner-Nosotros {
+  background-image: url("../Imagenes/Fondo1.png"); 
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  display: block;
+  overflow: visible !important;
+  font-family: 'Garamond', serif;
+  color: #f0f0f0;
+  padding: 50px 20px 100px 20px;
+}
+
+/* 2. TÍTULOS - Sin cambios */
+.Titulo {
+  font-size: 3rem;
+  color: #ffffff;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.Titulo-Historia {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #ffffff;
+  z-index: 2;
+  position: relative;
+}
+
+/* 3. SECCIÓN INTRO Y CARRUSEL - AJUSTES DE ESPACIO */
+.IntroTarjetaCompleta {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #1c1c1c;
+  padding: 20px; /* Reducido de 40px para evitar el marco blanco/vacío */
+  border-radius: 15px;
+  box-shadow: 0 0 12px rgba(0, 255, 200, 0.15);
+  gap: 20px;
+  margin: 0 auto 50px auto;
+  justify-content: center;
+  max-width: 1050px; /* Un poco más ancho para equilibrar */
+  position: relative;
+  z-index: 5;
+  align-items: center;
+}
+
+.IntroColumnaTexto { 
+  flex: 1; 
+  min-width: 300px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center;
+  padding: 20px;
+}
+
+.IntroColumnaTexto p { 
+  color: #fff; /* Blanco puro para mejor contraste */
+  font-size: 1.25rem; /* Un poco más grande para llenar el espacio */
+  line-height: 1.6; 
+  text-align: left; /* Alineación a la izquierda se ve más profesional en este layout */
+}
+
+.IntroColumnaCarrusel {
+  flex: 1.2; /* Le damos un poco más de peso a la imagen */
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 320px;
+}
+
+.Carrusel-Window {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 149, 59, 0.3); /* Borde verde sutil en lugar de blanco */
+}
+
+.Carrusel-Track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.Carrusel-Track img {
+  min-width: 100%;
+  height: 350px; /* Aumentado de 300px para que no se vea "chico" el cuadro */
+  object-fit: cover;
+}
+
+/* BOTONES MEJORADOS (UX) */
+.nav-btn {
+  background: rgba(0, 0, 0, 0.5); /* Fondo oscuro para que se note sobre la imagen */
+  color: #00953B; 
+  border: 1px solid #00953B; /* Borde para dar definición */
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 2rem;
+  cursor: pointer;
+  position: absolute;
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.nav-btn:hover {
+  opacity: 1;
+  background: #00953B;
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-btn.prev {
+  left: 10px; /* Movido hacia adentro de la imagen */
+  top: 50%;
+  transform: translateY(-50%);
+}
+.nav-btn.next {
+  right: 10px; /* Movido hacia adentro de la imagen */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.Carrusel-Dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #444;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: #00953B;
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* 4. MISIÓN Y VISIÓN - Sin cambios */
+.MisionVisionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 100px 0;
+  position: relative;
+  z-index: 5;
+}
+
+.CardMV {
+  background-color: #1e1e1e;
+  flex: 1;
+  min-width: 280px;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+  border-left: 5px solid #00953B;
+}
+/* 5. LÍNEA DE TIEMPO */
+.LineaTiempo { 
+  position: relative; 
+  padding: 0 5% 100px 5%; 
+}
+
+.LineaTiempoBarra {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 130px;
+  bottom: 80px; 
+  width: 6px;
+  background: linear-gradient(to bottom, #00953B, #005c24);
+  z-index: 1;
+}
+
+.LineaItem { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  margin-bottom: 60px; 
+  position: relative; 
+  z-index: 5; 
+}
+
+.historia-card {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+  width: 45%;
+  color: #e0e0e0;
+  line-height: 1.6;
+  text-align: justify;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.LineaItem:nth-child(odd) .historia-card { margin-right: auto; }
+.LineaItem:nth-child(even) .historia-card { margin-left: auto; }
+
+/* AJUSTE PARA AOS */
+[data-aos] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
